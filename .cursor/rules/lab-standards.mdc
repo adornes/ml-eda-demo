@@ -1,0 +1,60 @@
+---
+description: Lab standards for Python data analysis — pandas, seaborn, pathlib, docstrings, and safe output.
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Lab standards (Python / data science)
+
+## Libraries and style
+
+- Use **pandas** for tabular I/O and transforms; prefer method chaining only when it stays readable.
+- Use **seaborn** for statistical plots; set theme once per script/notebook entry: `sns.set_theme(style="whitegrid")`.
+- Prefer **matplotlib** only as the low-level layer seaborn uses (e.g., `plt.tight_layout()`), not as the primary plotting API.
+- Use **`pathlib.Path`** for all file paths. Do **not** use `os.path` or string paths for filesystem operations.
+
+## Documentation
+
+- Public functions and classes: **Google-style** docstrings with `Args`, `Returns`, and `Raises` when applicable.
+- Use **English** names for variables, functions, and modules.
+
+## Reproducibility
+
+- Accept dataset paths via CLI args or clear top-level constants pointing under `data/` or `demo/`.
+- Write outputs under `results/` (figures → `results/figures/`, reports → `results/eda_report.md`, metrics → `results/metrics.json`).
+
+## Safety
+
+- Do not suggest `innerHTML`, `dangerouslySetInnerHTML`, or unsanitized HTML for rendering user-controlled text in web UIs.
+- For shell snippets in docs, avoid piping untrusted strings into shells.
+
+## Quick examples
+
+```python
+# Good: pathlib + pandas
+from pathlib import Path
+import pandas as pd
+
+def load_dataset(csv_path: Path) -> pd.DataFrame:
+    """Load a CSV into a DataFrame.
+
+    Args:
+        csv_path: Path to the CSV file.
+
+    Returns:
+        Loaded dataframe.
+    """
+    return pd.read_csv(csv_path)
+
+# Good: seaborn theme
+import seaborn as sns
+
+sns.set_theme(style="whitegrid")
+```
+
+```python
+# Avoid: os.path
+import os # noqa: example
+
+path = os.path.join("data", "file.csv")  # Prefer Path("data") / "file.csv"
+```

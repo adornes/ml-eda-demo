@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env.env.*
+
+# Demo outputs (regenerate with scripts)
+results/figures/*
+!results/figures/.gitkeep
+results/diagnostics/
+results/eda_report.md
+results/metrics.json
+
+# Cursor / IDE
+.DS_Store
